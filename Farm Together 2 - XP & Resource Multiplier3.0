@@ -1,0 +1,16 @@
+-- multiplier.lua
+local XP_MULT = 5
+local RESOURCE_MULT = 5
+
+-- Example pseudo event hooks; adjust to QuantumToolkit API
+register_event("on_xp_gain", function(player, amount)
+    local new_amount = amount * XP_MULT
+    award_xp(player, new_amount)
+    return true -- prevent default to avoid double awarding
+end)
+
+register_event("on_resource_gain", function(player, resource_type, amount)
+    local new_amount = amount * RESOURCE_MULT
+    give_resource(player, resource_type, new_amount)
+    return true
+end)
